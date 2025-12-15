@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LDX Express - 国内の熟練かつ専門的なグローバル速達物流会社</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式重置和基础设置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 色彩体系 - 严格遵循规范 */
+            --color-bg-primary: #FFFFFF;
+            --color-bg-secondary: #F5F5F7;
+            --color-bg-footer: #121212;
+            --color-brand: #0A2540; /* 深蓝色 - 品牌强调色 */
+            --color-action: #4CAF50; /* 亮绿色 - 核心行动色 */
+            --color-text-primary: #333333;
+            --color-text-secondary: #666666;
+            --color-text-footer: #CCCCCC;
+            --color-text-light: #FFFFFF;
+            
+            /* 字体设置 */
+            --font-family-jp: "Yu Gothic", "游ゴシック体", "游ゴシック", "YuGothic", "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
+            --font-family-en: "Helvetica Neue", Arial, sans-serif;
+            
+            /* 间距 */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 32px;
+            --spacing-xl: 64px;
+            --spacing-xxl: 120px;
+            
+            /* 圆角 */
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+            --border-radius-lg: 16px;
+            
+            /* 阴影 */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: var(--font-family-jp);
+            color: var(--color-text-primary);
+            background-color: var(--color-bg-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 布局容器 - 居中对齐网格系统 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* 导航栏 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--color-bg-primary);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            padding: var(--spacing-sm) 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--color-brand);
+            text-decoration: none;
+            font-family: var(--font-family-en);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-primary);
+            font-weight: 500;
+            transition: color 0.2s;
+            padding: var(--spacing-sm) 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-action);
+        }
+
+        .nav-links a:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-action);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        /* 按钮样式 - 严格按照规范 */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--border-radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: var(--font-family-jp);
+        }
+
+        .btn-primary {
+            background-color: var(--color-action);
+            color: var(--color-text-light);
+        }
+
+        .btn-primary:hover {
+            background-color: #3d8b40;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-text-primary);
+            border: 1px solid #ddd;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-text-secondary);
+        }
+
+        /* 主视觉区域 */
+        .hero {
+            position: relative;
+            height: 80vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1434626881859-194d67b2b86f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: var(--spacing-xl);
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-xl);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 搜索框组件 */
+        .search-container {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-md);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 18px 24px;
+            border: none;
+            font-size: 16px;
+            font-family: var(--font-family-jp);
+        }
+
+        .search-input:focus {
+            outline: none;
+        }
+
+        .search-button {
+            background-color: var(--color-action);
+            color: var(--color-text-light);
+            border: none;
+            padding: 0 32px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-family: var(--font-family-jp);
+        }
+
+        .search-button:hover {
+            background-color: #3d8b40;
+        }
+
+        /* 公司介绍部分 */
+        .intro {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--color-bg-primary);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-xl);
+            font-weight: 700;
+        }
+
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        /* 优势展示部分 */
+        .advantages {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .advantage-item {
+            text-align: center;
+            padding: var(--spacing-lg);
+        }
+
+        .advantage-icon {
+            font-size: 2.5rem;
+            color: var(--color-action);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .advantage-title {
+            font-size: 1.4rem;
+            color: var(--color-brand);
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+        }
+
+        .advantage-desc {
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+        }
+
+        /* 服务展示部分 */
+        .services {
+            background-color: var(--color-bg-secondary);
+            padding: var(--spacing-xxl) 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .service-card {
+            background-color: var(--color-bg-primary);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--color-brand);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            color: var(--color-brand);
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+        }
+
+        .service-desc {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .service-link {
+            color: var(--color-brand);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .service-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 固定悬浮客服图标 */
+        .floating-service {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-brand);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-light);
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.2s;
+        }
+
+        .floating-service:hover {
+            transform: scale(1.05);
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--color-bg-footer);
+            color: var(--color-text-footer);
+            padding: var(--spacing-xxl) 0 var(--spacing-xl);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .footer-column h3 {
+            color: var(--color-text-light);
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-lg);
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-links a {
+            color: var(--color-text-footer);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-text-light);
+        }
+
+        .newsletter {
+            grid-column: span 4;
+            text-align: center;
+            padding: var(--spacing-xl) 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin: var(--spacing-xl) 0;
+        }
+
+        .newsletter h3 {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .newsletter p {
+            color: var(--color-text-footer);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: var(--border-radius-md) 0 0 var(--border-radius-md);
+            font-family: var(--font-family-jp);
+        }
+
+        .newsletter-button {
+            background-color: var(--color-action);
+            color: var(--color-text-light);
+            border: none;
+            padding: 0 30px;
+            border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-family-jp);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--spacing-xl);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .social-links a {
+            color: var(--color-text-footer);
+            font-size: 1.2rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--color-text-light);
+        }
+
+        .copyright {
+            color: var(--color-text-footer);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .advantages {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: var(--spacing-md);
+            }
+            
+            .nav-actions {
+                justify-content: center;
+            }
+            
+            .hero {
+                height: auto;
+                min-height: 500px;
+                padding: var(--spacing-xl) 0;
+            }
+            
+            .advantages {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .search-container {
+                flex-direction: column;
+                border-radius: var(--border-radius-md);
+            }
+            
+            .search-input {
+                border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+            }
+            
+            .search-button {
+                padding: 15px;
+                border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+            }
+            
+            .newsletter-button {
+                border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar container">
+            <a href="#" class="logo">LDX Express</a>
+            <ul class="nav-links">
+                <li><a href="#">ホーム</a></li>
+                <li><a href="#">製品</a></li>
+                <li><a href="#">ダウンロード</a></li>
+                <li><a href="#">私たちについて</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-primary">注文する</a>
+                <a href="#" class="btn btn-outline">私の注文</a>
+                <a href="#" class="btn btn-outline">ログイン</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主视觉区域 -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>国内の熟練かつ専門的なグローバル速達物流会社</h1>
+            <p>私たちは中国の民族ブランドであるLDXを築くことに尽力しています。私たちは中国の一級都市および沿岸地域において、体系的な物流サプライチェーンを展開しています。</p>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="宅配伝票番号" aria-label="宅配伝票番号">
+                <button class="search-button">検索</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 公司介绍部分 -->
+    <section class="intro container">
+        <h2 class="section-title">信頼できる、手頃な価格、リアルタイムのサービス</h2>
+        <div class="intro-content">
+            <p class="intro-text">LDXは1999年に中国向け国際速達サービスを開始しました。強みは次の通りです: 中国の自社通関能力により迅速な配送を実現; 業界常識を打ち破る低価格で非常においな料金を提供; リアルタイムオンラインサービスで100%!の(MISSING)満足を保証。</p>
+            
+            <div class="advantages">
+                <div class="advantage-item">
+                    <div class="advantage-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3 class="advantage-title">迅速な通関</h3>
+                    <p class="advantage-desc">中国の自社通関能力により、通常よりも迅速な配送を実現します。</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3 class="advantage-title">業界最安値</h3>
+                    <p class="advantage-desc">業界常識を打ち破る低価格で、非常にお得な料金を提供します。</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="advantage-title">リアルタイムサービス</h3>
+                    <p class="advantage-desc">24時間リアルタイムオンラインサービスで、100%!の(MISSING)満足を保証します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务展示部分 -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">サービス内容</h2>
+            <p class="intro-text" style="text-align: center; max-width: 800px; margin: 0 auto var(--spacing-xl);">当社の包括的な物流サービスをご覧ください。各サービスはお客様のニーズに合わせてカスタマイズ可能です。</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="service-title">航空速達</h3>
+                    <p class="service-desc">国際的な航空貨物サービスで、最短時間で目的地にお届けします。緊急貨物に最適です。</p>
+                    <a href="#" class="service-link">詳細を見る <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="service-title">税関申告および管理倉庫</h3>
+                    <p class="service-desc">専門的な税関手続きと安全な倉庫管理サービスで、お客様の貨物を適切に管理します。</p>
+                    <a href="#" class="service-link">詳細を見る <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3 class="service-title">海運</h3>
+                    <p class="service-desc">コスト効率の良い海運サービスで、大量貨物の輸送をサポートします。FCL/LCL両方に対応。</p>
+                    <a href="#" class="service-link">詳細を見る <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <h3 class="service-title">倉庫業務</h3>
+                    <p class="service-desc">最新設備を備えた倉庫で、保管、ピッキング、パッキングなど包括的なサービスを提供します。</p>
+                    <a href="#" class="service-link">詳細を見る <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="service-title">カスタマーサービス</h3>
+                    <p class="service-desc">24時間365日のカスタマーサポートで、お客様のあらゆる質問や懸念に対応します。</p>
+                    <a href="#" class="service-link">詳細を見る <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 固定悬浮客服图标 -->
+    <div class="floating-service" aria-label="カスタマーサービス">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>国家</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">オーストラリア</a></li>
+                        <li><a href="#">中国</a></li>
+                        <li><a href="#">日本</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>サービス</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">発送</a></li>
+                        <li><a href="#">追跡調査</a></li>
+                        <li><a href="#">見積り</a></li>
+                        <li><a href="#">支持</a></li>
+                        <li><a href="#">よくある質問</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>会社</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">私たちについて</a></li>
+                        <li><a href="#">お客様の評価</a></li>
+                        <li><a href="#">採用情報</a></li>
+                        <li><a href="#">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>リソース</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">資料ダウンロード</a></li>
+                        <li><a href="#">物流ツール</a></li>
+                        <li><a href="#">プライバシーポリシー</a></li>
+                        <li><a href="#">利用規約</a></li>
+                    </ul>
+                </div>
+                
+                <div class="newsletter">
+                    <h3>最新情報を購読</h3>
+                    <p>当社のキャンペーンやサービス通知を購読する</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Email" aria-label="メールアドレス">
+                        <button type="submit" class="newsletter-button">購読</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 LDX Express. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 简单的搜索功能
+        document.querySelector('.search-button').addEventListener('click', function() {
+            const trackingNumber = document.querySelector('.search-input').value;
+            if (trackingNumber.trim()) {
+                alert(`宅配伝票番号 "${trackingNumber}" の追跡情報を検索中...`);
+                // 实际应用中这里会跳转到追踪页面或发送AJAX请求
+            } else {
+                alert('宅配伝票番号を入力してください。');
+            }
+        });
+        
+        // 回车键也可以触发搜索
+        document.querySelector('.search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-button').click();
+            }
+        });
+        
+        // 新闻订阅表单
+        document.querySelector('.newsletter-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = document.querySelector('.newsletter-input').value;
+            if (email && email.includes('@')) {
+                alert(`${email} で購読登録が完了しました。`);
+                document.querySelector('.newsletter-input').value = '';
+            } else {
+                alert('有効なメールアドレスを入力してください。');
+            }
+        });
+        
+        // 悬浮客服图标点击事件
+        document.querySelector('.floating-service').addEventListener('click', function() {
+            alert('カスタマーサービスにお問い合わせください。電話: 0120-XXX-XXX メール: support@ldx-express.co.jp');
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
